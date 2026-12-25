@@ -158,13 +158,26 @@ final class Library
         return (string) $q->fetchColumn();
     }
 
+    /** Abonnierte Kalender als eigene Eintraege in der Legende, jeder mit eigener Farbe. @return list<array{id: int, key: string, name: string, color: int}> */
+    public function subscriptions(): array
+    {
+        $q = $this->pdo->prepare('SELECT id, name FROM fd_sub WHERE username = ? ORDER BY id');
+        $q->execute([$this->username]);
+        $out = [];
+        foreach ($q->fetchAll() as $i => $sub) {
+            $out[] = ['id' => (int) $sub['id'], 'key' => '_sub' . (int) $sub['id'], 'name' => $sub['name'], 'color' => [5, 1, 3, 4, 2][$i % 5]];
+        }
+
+        return $out;
+    }
+
     /** Feiertage (nach Einstellung) und abonnierte Kalender als nur lesbare Eintraege. @return list<array> */
     public function extras(\DateTimeImmutable $from, \DateTimeImmutable $to): array
     {
         $out = [];
         $zone = $from->getTimezone();
-        $entry = static fn (string $title, \DateTimeImmutable $start, \DateTimeImmutable $end, bool $allDay, string $calendar, int $color, string $location = '') => [
-            'cal' => '', 'uri' => '', 'etag' => '', 'writable' => false, 'rid' => null, 'link' => 'extras',
+        $entry = static fn (string $title, \DateTimeImmutable $start, \DateTimeImmutable $end, bool $allDay, string $calendar, int $color, string $location = '', string $key = '') => [
+            'cal' => $key, 'uri' => '', 'etag' => '', 'writable' => false, 'rid' => null, 'link' => 'extras',
             'title' => $title, 'location' => $location, 'start' => $start, 'end' => $end, 'allDay' => $allDay, 'calendar' => $calendar, 'color' => $color,
         ];
         $state = $this->pref('holidays');
@@ -176,9 +189,11 @@ final class Library
                 }
             }
         }
-        $q = $this->pdo->prepare('SELECT name, data FROM fd_sub WHERE username = ?');
+        $legend = array_column($this->subscriptions(), null, 'id');
+        $q = $this->pdo->prepare('SELECT id, name, data FROM fd_sub WHERE username = ?');
         $q->execute([$this->username]);
         foreach ($q->fetchAll() as $sub) {
+            ['key' => $key, 'color' => $color] = $legend[(int) $sub['id']];
             $data = is_resource($sub['data']) ? stream_get_contents($sub['data']) : (string) $sub['data'];
             if ($data === '') {
                 continue;
@@ -192,7 +207,7 @@ final class Library
                     if (!$allDay) {
                         [$start, $end] = [$start->setTimezone($zone), $end->setTimezone($zone)];
                     }
-                    $out[] = $entry((string) ($event->SUMMARY ?? '(ohne Titel)'), $start, $end, $allDay, $sub['name'], 5, (string) ($event->LOCATION ?? ''));
+                    $out[] = $entry((string) ($event->SUMMARY ?? '(ohne Titel)'), $start, $end, $allDay, $sub['name'], $color, (string) ($event->LOCATION ?? ''), $key);
                 }
             } catch (\Throwable $e) {
                 error_log('FlowDAV: Abo nicht lesbar: ' . get_class($e));

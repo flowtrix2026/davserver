@@ -359,9 +359,10 @@ final class App
         $date = $this->day($this->query('d') ?: ($this->query('m') !== '' ? $this->query('m') . '-01' : ''));
         $library = new Library($this->pdo, $this->user['username']);
         $calendars = $library->calendarsFor('VEVENT');
+        $subscriptions = $library->subscriptions();
         $toggle = $this->query('toggle');
         $hidden = $_SESSION['hidden'] ?? [];
-        if ($toggle !== '' && ($toggle === '_birthdays' || in_array($toggle, array_column($calendars, 'key'), true))) {
+        if ($toggle !== '' && ($toggle === '_birthdays' || in_array($toggle, [...array_column($calendars, 'key'), ...array_column($subscriptions, 'key')], true))) {
             $hidden = in_array($toggle, $hidden, true) ? array_values(array_diff($hidden, [$toggle])) : [...$hidden, $toggle];
             $_SESSION['hidden'] = $hidden;
         }
@@ -395,7 +396,7 @@ final class App
         ksort($days);
         $this->render('calendar', [
             'title' => 'Kalender', 'view' => $view, 'date' => $date, 'from' => $from, 'to' => $to, 'days' => $days,
-            'calendars' => $calendars, 'hidden' => $hidden, 'search' => $search, 'errors' => $result['errors'],
+            'calendars' => $calendars, 'subscriptions' => $subscriptions, 'hidden' => $hidden, 'search' => $search, 'errors' => $result['errors'],
             'today' => (new \DateTimeImmutable('now', $this->zone))->format('Y-m-d'),
         ]);
     }

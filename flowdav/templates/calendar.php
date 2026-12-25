@@ -26,6 +26,9 @@ $heading = match ($view) {
 <ul class="legend" aria-label="Kalender ein- oder ausblenden"><?php foreach ($calendars as $c): $off = in_array($c['key'], $hidden, true); ?>
   <li><a class="<?= $off ? 'off' : '' ?>" href="<?= $nav($view, $date, ['toggle' => $c['key']]) ?>"><span class="dot c<?= (int) $c['color'] ?>"></span><?= e($c['name']) ?><span class="sr"><?= $off ? ' (ausgeblendet)' : '' ?></span></a>
   <?php if ($c['shared']): ?> <span class="badge">gemeinsam<?= $c['writable'] ? '' : ', nur lesen' ?></span><?php endif ?></li>
+<?php endforeach; ?>
+<?php foreach ($subscriptions as $s): $off = in_array($s['key'], $hidden, true); ?>
+  <li><a class="<?= $off ? 'off' : '' ?>" href="<?= $nav($view, $date, ['toggle' => $s['key']]) ?>"><span class="dot c<?= $s['color'] ?>"></span><?= e($s['name']) ?><span class="sr"><?= $off ? ' (ausgeblendet)' : '' ?></span></a> <span class="badge">Abo, nur lesen</span></li>
 <?php endforeach; $off = in_array('_birthdays', $hidden, true); ?>
   <li><a class="<?= $off ? 'off' : '' ?>" href="<?= $nav($view, $date, ['toggle' => '_birthdays']) ?>"><span class="dot c6"></span>Geburtstage<span class="sr"><?= $off ? ' (ausgeblendet)' : '' ?></span></a></li></ul>
 <?php if ($canWrite && $view !== 'list'): ?><p class="muted hint">Rechtsklick auf <?= $view === 'list' ? 'die Terminliste' : 'einen Tag' ?> legt einen neuen Termin an.<?= $view === 'month' ? ' Termine lassen sich mit der Maus auf einen anderen Tag ziehen.' : '' ?></p><?php endif ?>
