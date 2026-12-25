@@ -7,6 +7,7 @@
     <?php if (!$slots): ?><p>Zurzeit ist nichts frei.</p><?php else: ?>
     <form method="post" action="<?= url('book') ?>" class="stack">
       <input type="hidden" name="csrf" value="<?= e($csrf) ?>"><input type="hidden" name="t" value="<?= e($token) ?>">
+      <?php if ($topics): ?><label>Worum geht es?<select name="topic" required><option value="">Bitte wählen</option><?php foreach ($topics as $o): ?><option value="<?= e($o) ?>"<?= $o === $topic ? ' selected' : '' ?>><?= e($o) ?></option><?php endforeach ?></select></label><?php endif ?>
       <label>Zeit<select name="slot" required><?php foreach ($slots as $s): ?><option value="<?= $s->getTimestamp() ?>"><?= e(weekday($s) . ', ' . $s->format('d.m. H:i')) ?> Uhr</option><?php endforeach ?></select></label>
       <label>Name<input name="name" required maxlength="80" value="<?= e($name) ?>"></label>
       <label>E-Mail<input type="email" name="email" required maxlength="254" value="<?= e($email) ?>"></label>

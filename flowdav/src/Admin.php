@@ -96,6 +96,11 @@ final class Admin
             $run('DELETE FROM groupmembers WHERE principal_id = ? OR member_id = ?', [$id, $id]);
             $run('DELETE FROM principals WHERE id = ?', [$id]);
         }
+        $links = $this->pdo->prepare('SELECT id FROM fd_booking WHERE username = ?');
+        $links->execute([$name]);
+        foreach ($links->fetchAll(PDO::FETCH_COLUMN) as $id) {
+            $run('DELETE FROM fd_setting WHERE name = ?', ['themen:' . (int) $id]);
+        }
         foreach (['fd_users', 'fd_totp', 'fd_apppw', 'fd_login_fail', 'fd_reset', 'fd_booking', 'fd_pref', 'fd_sub', 'fd_mailbox'] as $table) {
             $run("DELETE FROM $table WHERE username = ?", [$name]);
         }
