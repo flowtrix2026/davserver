@@ -3,6 +3,7 @@
 <section class="card">
   <h2>25.12.2026 – Sicherheit</h2>
   <ul>
+    <li><strong>Buchungslinks:</strong> jeder neue Link steht dauerhaft bei seinem Eintrag; Impressum und Datenschutzerklärung lassen sich für die Buchungsseite hinterlegen.</li>
     <li><strong>Buchungslinks:</strong> du kannst Themen vorgeben; Besucher wählen beim Buchen eines aus. Es steht im Betreff und im Kalendereintrag.</li>
     <li><strong>Passwort ändern:</strong> mit dem Haken werden alle App-Passwörter widerrufen; „Passwort vergessen“ tut das immer.</li>
     <li><strong>Zweiter Faktor:</strong> Ein- und Ausschalten beendet alle anderen Sitzungen.</li>

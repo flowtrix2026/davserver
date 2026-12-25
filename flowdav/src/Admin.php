@@ -99,8 +99,10 @@ final class Admin
         $links = $this->pdo->prepare('SELECT id FROM fd_booking WHERE username = ?');
         $links->execute([$name]);
         foreach ($links->fetchAll(PDO::FETCH_COLUMN) as $id) {
-            $run('DELETE FROM fd_setting WHERE name = ?', ['themen:' . (int) $id]);
+            $run('DELETE FROM fd_setting WHERE name IN (?, ?)', ['themen:' . (int) $id, 'link:' . (int) $id]);
         }
+        $key = substr(hash('sha256', $name), 0, 24);
+        $run('DELETE FROM fd_setting WHERE name IN (?, ?)', ["imp:$key", "dse:$key"]);
         foreach (['fd_users', 'fd_totp', 'fd_apppw', 'fd_login_fail', 'fd_reset', 'fd_booking', 'fd_pref', 'fd_sub', 'fd_mailbox'] as $table) {
             $run("DELETE FROM $table WHERE username = ?", [$name]);
         }

@@ -18,3 +18,11 @@
     <?php endif ?>
   <?php endif ?>
 </section>
+<?php if ($legal['imp'] !== '' || $legal['dse'] !== ''): ?>
+<section class="card">
+  <?php foreach (['imp' => 'Impressum', 'dse' => 'Datenschutzerklärung'] as $key => $label): if ($legal[$key] === '') { continue; } ?>
+    <?php if (preg_match('#^https://\S+$#D', $legal[$key])): ?><p><a href="<?= e($legal[$key]) ?>" target="_blank" rel="noopener noreferrer"><?= $label ?></a></p>
+    <?php else: ?><details><summary><?= $label ?></summary><p><?= nl2br(e($legal[$key])) ?></p></details><?php endif ?>
+  <?php endforeach ?>
+</section>
+<?php endif ?>

@@ -16,6 +16,19 @@ trait BookingPages
     private const PER_LINK_DAY = 20;
     private const PER_IP_HOUR = 5;
     private const MAX_TOPICS = 10;
+    private const MAX_LEGAL = 20000;
+
+    /** Schluessel in fd_setting fuer Impressum ('imp') und Datenschutz ('dse') einer Person. */
+    private static function legalKey(string $kind, string $username): string
+    {
+        return "$kind:" . substr(hash('sha256', $username), 0, 24);
+    }
+
+    /** @return array{imp: string, dse: string} */
+    private function legal(string $username): array
+    {
+        return ['imp' => $this->settingsStore()->get(self::legalKey('imp', $username)), 'dse' => $this->settingsStore()->get(self::legalKey('dse', $username))];
+    }
 
     /** Themen eines Links, je Zeile eines. Liegen in fd_setting, damit ein Update keine Datenbankaenderung braucht. @return list<string> */
     private function topics(int $id): array
@@ -47,9 +60,9 @@ trait BookingPages
         $q->execute([$this->user['username']]);
         $link = $_SESSION['booking_link'] ?? null;
         unset($_SESSION['booking_link']);
-        $links = array_map(fn ($l) => $l + ['topics' => $this->topics((int) $l['id'])], $q->fetchAll());
+        $links = array_map(fn ($l) => $l + ['topics' => $this->topics((int) $l['id']), 'url' => $this->settingsStore()->get('link:' . (int) $l['id'])], $q->fetchAll());
         $this->render('booking', [
-            'title' => 'Buchungslinks', 'links' => $links, 'newLink' => $link,
+            'title' => 'Buchungslinks', 'links' => $links, 'legal' => $this->legal($this->user['username']), 'newLink' => $link,
             'calendars' => array_filter($library->calendarsFor('VEVENT'), static fn ($c) => !$c['shared']),
         ]);
     }
@@ -67,8 +80,23 @@ trait BookingPages
             $delete->execute([(int) $this->field('id'), $name]);
             if ($delete->rowCount()) {
                 $this->settingsStore()->set('themen:' . (int) $this->field('id'), '');
+                $this->settingsStore()->set('link:' . (int) $this->field('id'), '');
             }
             $_SESSION['flash'] = 'Link gelöscht.';
+            $this->redirect('booking');
+
+            return;
+        }
+        if ($this->field('action') === 'legal') {
+            $values = ['imp' => trim($this->field('imp')), 'dse' => trim($this->field('dse'))];
+            if (max(array_map('mb_strlen', $values)) > self::MAX_LEGAL) {
+                $_SESSION['error'] = 'Jeder Text darf höchstens ' . self::MAX_LEGAL . ' Zeichen haben.';
+            } else {
+                foreach ($values as $kind => $value) {
+                    $this->settingsStore()->set(self::legalKey($kind, $name), $value);
+                }
+                $_SESSION['flash'] = 'Impressum und Datenschutz gespeichert.';
+            }
             $this->redirect('booking');
 
             return;
@@ -109,10 +137,13 @@ trait BookingPages
             $token = bin2hex(random_bytes(24));
             $this->pdo->prepare('INSERT INTO fd_booking (token_hash, username, caluri, title, duration, days, hfrom, hto) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
                 ->execute([hash('sha256', $token), $name, $calendar['key'], $title, $duration, $days, $from, $to]);
-            $this->settingsStore()->set('themen:' . (int) $this->pdo->lastInsertId(), implode("\n", $topics));
+            $id = (int) $this->pdo->lastInsertId();
+            $this->settingsStore()->set("themen:$id", implode("\n", $topics));
             Audit::log($this->pdo, $name, 'booking_link_created', $title);
             $base = rtrim((string) ($this->tenantConfig()['url'] ?? ''), '/');
             $_SESSION['booking_link'] = ($base !== '' ? $base : ((Transport::isHttps() ? 'https' : 'http') . '://' . $this->tenant->host . (preg_match('/:\d+$/', $_SERVER['HTTP_HOST'], $port) ? $port[0] : ''))) . "/?p=book&t=$token";
+            // Die Adresse ist zum Weitergeben gedacht und wird deshalb beim Eintrag dauerhaft angezeigt.
+            $this->settingsStore()->set("link:$id", $_SESSION['booking_link']);
         }
         $this->redirect('booking');
     }
@@ -138,7 +169,7 @@ trait BookingPages
         $owner = $p->fetch();
         $p->closeCursor();
         $view = ['title' => $link['title'], 'link' => $link, 'token' => $token, 'owner' => $owner['displayname'], 'done' => null, 'error' => null,
-            'name' => '', 'email' => '', 'note' => '', 'topics' => $this->topics((int) $link['id']), 'topic' => ''];
+            'name' => '', 'email' => '', 'note' => '', 'topics' => $this->topics((int) $link['id']), 'topic' => '', 'legal' => $this->legal($link['username'])];
         $available = new Availability($this->pdo, $this->zone);
         $slots = function () use ($available, $link): array {
             $today = new \DateTimeImmutable('today', $this->zone);
