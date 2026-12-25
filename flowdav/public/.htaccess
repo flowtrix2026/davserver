@@ -1,0 +1,12 @@
+# Nur dieser Ordner ist der DocumentRoot der (Sub-)Domain.
+Options -Indexes
+DirectoryIndex index.php
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+</IfModule>
+Redirect 301 /.well-known/caldav /dav.php/
+Redirect 301 /.well-known/carddav /dav.php/
+# Anmeldedaten auch bei PHP ueber FastCGI/CGI durchreichen.
+<IfModule mod_setenvif.c>
+    SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1
+</IfModule>

@@ -1,0 +1,10 @@
+._*
+.DS_Store
+*.zip
+*.sqlite
+*.fdbackup
+__pycache__/
+Baikal-*/
+dist/
+config/flowdav.php
+flowdav/config/
