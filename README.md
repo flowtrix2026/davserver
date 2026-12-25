@@ -63,7 +63,7 @@ Alle Bilder zeigen eine Vorführ-Installation mit erfundenen Daten.
 | ✅ **Aufgaben** | Fälligkeit und Priorität |
 | 🔄 **Abgleich** | CalDAV und CardDAV für E-Mail-Programme und Smartphones |
 | ✉️ **Einladungen** | Versand per E-Mail |
-| 🔗 **Buchungslinks** | eigene Überschrift und Betreff, Link bleibt gleich |
+| 🔗 **Buchungslinks** | eigene Überschrift und Betreff, Themen zur Auswahl für Besucher, Link je Eintrag zum Kopieren, Impressum und Datenschutz auf der Buchungsseite |
 | 🕐 **Planung** | „Wer hat Zeit?“ und Räume |
 | 🏢 **Mandanten** | getrennt je Domain, Benutzer, Rollen, gemeinsame Ordner |
 | 🔐 **Anmeldung** | Zwei-Faktor-Anmeldung, App-Passwörter, Sperre nach Fehlversuchen |
