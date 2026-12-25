@@ -94,4 +94,4 @@ Baïkal selbst liegt nicht in diesem Repository.
 FlowDAV gäbe es ohne die Menschen hinter **Baïkal** und **sabre/dav** nicht.
 Siehe [Herkunft und Lizenzen](docs/HERKUNFT_UND_LIZENZEN.md).
 
-Lizenz: [GPL-3.0](LICENSE)
+Copyright (C) 2026 FlowTrix · Lizenz: [GPL-3.0](LICENSE) · ohne jede Gewährleistung

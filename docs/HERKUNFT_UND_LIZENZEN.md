@@ -1,6 +1,6 @@
 # Herkunft und Lizenzen
 
-FlowDAV von FlowTrix baut auf freier Software auf. Stand 24.12.2026. Keine Rechtsberatung.
+FlowDAV von FlowTrix baut auf freier Software auf. Stand 25.12.2026. Keine Rechtsberatung.
 
 ## Herkunft
 - **Baïkal 0.13.1**, CalDAV-/CardDAV-Server, Lizenz **GPL-3.0**. Quelle: https://github.com/sabre-io/Baikal
@@ -36,7 +36,10 @@ Schriftbild folgen flowtrix.de; Logo und Schriftdateien sind nicht enthalten. Ba
 verwendet.
 
 ## Lizenz von FlowDAV
-FlowDAV steht unter der **GNU General Public License, Version 3** (`LICENSE`). Ohne jede Gewährleistung.
+Copyright (C) 2026 FlowTrix
+
+FlowDAV ist freie Software: Du darfst es unter den Bedingungen der **GNU General Public License, Version 3** (`LICENSE`)
+weitergeben und ändern. Es kommt ohne jede Gewährleistung.
 
 ## Logo und Schriften
 Logo und Schriftdateien sind nicht enthalten; FlowDAV nutzt ohne sie Systemschriften. Der Name und das Logo von FlowTrix

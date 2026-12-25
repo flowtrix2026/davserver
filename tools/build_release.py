@@ -52,6 +52,7 @@ def files():
     for db in ("MySQL", "SQLite"):
         yield BAIKAL / f"Core/Resources/Db/{db}/db.sql", f"db/{db}/db.sql"
     yield BAIKAL / "LICENSE", "LICENSE-Baikal"
+    yield ROOT / "LICENSE", "LICENSE"
     yield ROOT / "docs/INSTALLATION_HOSTING.md", "INSTALLATION.md"
 
 
