@@ -70,9 +70,12 @@ final class Session
 
     private static function fingerprint(PDO $pdo, string $username): string
     {
-        $q = $pdo->prepare('SELECT password_hash FROM fd_users WHERE username = ?');
+        // Passwort und zweiter Faktor: aendert sich eines davon, verfallen alle anderen Sitzungen.
+        $q = $pdo->prepare('SELECT u.password_hash, t.secret FROM fd_users u LEFT JOIN fd_totp t ON t.username = u.username WHERE u.username = ?');
         $q->execute([$username]);
+        $row = $q->fetch() ?: [];
+        $q->closeCursor();
 
-        return hash('sha256', (string) $q->fetchColumn());
+        return hash('sha256', ($row['password_hash'] ?? '') . '|' . ($row['secret'] ?? ''));
     }
 }

@@ -105,6 +105,8 @@ final class Admin
         $run('UPDATE fd_trash SET actor = ? WHERE actor = ?', [$gone, $name]);
         $run('UPDATE fd_audit SET actor = ? WHERE actor = ?', [$gone, $name]);
         $run('UPDATE fd_audit SET target = ? WHERE target = ? OR SUBSTR(target, 1, ' . (strlen($name) + 2) . ') = ?', [$gone, $name, "$name ("]);
+        // Freigaben stehen als "art:nr name=stufe" im Protokoll.
+        $run("UPDATE fd_audit SET target = REPLACE(target, ?, ?) WHERE action IN ('share', 'share_personal')", [" $name=", " $gone="]);
         Rights::prune($this->pdo);
         Audit::log($this->pdo, $actor ?? 'system', 'user_deleted', $gone);
     }
@@ -123,7 +125,7 @@ final class Admin
     }
 
     /** Passwort setzen: fuer sich selbst mit altem Passwort (in der Oberflaeche geprueft) oder durch Administratoren. */
-    public function setPassword(?string $actor, string $name, string $password): void
+    public function setPassword(?string $actor, string $name, string $password, bool $revokeApps = false): void
     {
         $target = $this->rights->user($name) ?? throw new \InvalidArgumentException('Unbekannter Benutzer');
         if ($actor !== $name) {
@@ -139,6 +141,8 @@ final class Admin
         if ($actor !== $name) {
             // Zuruecksetzen durch Administratoren entfernt auch 2FA und App-Passwoerter.
             $this->pdo->prepare('DELETE FROM fd_totp WHERE username = ?')->execute([$name]);
+        }
+        if ($actor !== $name || $revokeApps) {
             $this->pdo->prepare('DELETE FROM fd_apppw WHERE username = ?')->execute([$name]);
         }
         Audit::log($this->pdo, $actor ?? 'system', 'password_set', $name);

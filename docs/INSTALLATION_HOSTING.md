@@ -58,23 +58,27 @@ Administratoren sehen auf der Übersicht, wann zuletzt gesichert wurde (Warnung 
 php bin/flowdav.php dav.kunde-muster.de backup ~/sicherungen/kunde-$(date +%F).fdbackup
 ```
 Zurückspielen mit `restore <datei> [--ersetzen]`. Die Datei enthält **alle Daten und Passwort-Hashes,
-unverschlüsselt**; außerhalb des Webordners aufbewahren. `config/flowdav.php` getrennt sichern.
-Für tägliche Sicherungen den Befehl als Cronjob eintragen; Aufbewahrung und Verschlüsselung sind nicht eingebaut.
+unverschlüsselt**, solange kein Schlüssel eingerichtet ist; außerhalb des Webordners aufbewahren.
+`config/flowdav.php` getrennt sichern.
 
-Cronjob mit Datum, Aufbewahrung und Verschlüsselung:
-```sh
-FLOWDAV_BACKUP_KEY='<langer-zufälliger-Schlüssel>' php bin/flowdav.php dav.kunde-muster.de sicherung ~/sicherungen --tage=30
-```
-Den Schlüssel getrennt aufbewahren; ohne ihn ist die Sicherung verloren. Bei einem Fehler endet der Befehl mit
-Status 1; ob der Hoster dann eine Mail schickt, dort einstellen.
+**Verschlüsselung:** im Ordner `config/` die Datei `sicherung-schluessel.txt` anlegen, mit genau einer Zeile: ein
+zufälliger Schlüssel mit mindestens 16 (besser 32) Zeichen. Den Schlüssel zusätzlich getrennt aufbewahren, etwa im
+Passwortprogramm; ohne ihn ist die Sicherung verloren. Die Datei gilt für alle Mandanten dieser Installation und ist in
+keiner Sicherung enthalten. Alternativ geht die Umgebungsvariable `FLOWDAV_BACKUP_KEY` (sie hat Vorrang).
 
-Mit `--mail=adresse` wird die Datei zusätzlich verschickt (nur mit `FLOWDAV_BACKUP_KEY`, bis 15 MB, über den unter
-„Organisation“ eingerichteten Versand). Cronjob bei Hostinger (das `env` am Anfang ist nötig: Hostinger startet die Zeile über `timeout`, ohne `env` bricht der
-Auftrag mit „No such file or directory“ ab). Das Befehlsfeld fasst
-höchstens 255 Zeichen: Schlüssel mit 32 Zeichen wählen und `--tage=30` weglassen (ist die Vorgabe):
+Cronjob mit Datum und Aufbewahrung:
 ```sh
-env FLOWDAV_BACKUP_KEY='<schlüssel>' /usr/bin/php /home/<konto>/domains/<domain>/bin/flowdav.php <domain> sicherung /home/<konto>/domains/<domain>/sicherungen --mail=<adresse>
+php bin/flowdav.php dav.kunde-muster.de sicherung ~/sicherungen --tage=30
 ```
+Bei einem Fehler endet der Befehl mit Status 1; ob der Hoster dann eine Mail schickt, dort einstellen.
+
+Mit `--mail=adresse` wird die Datei zusätzlich verschickt (nur verschlüsselt, bis 15 MB, über den unter „Organisation“
+eingerichteten Versand). Cronjob bei Hostinger (höchstens 255 Zeichen; `--tage=30` ist die Vorgabe):
+```sh
+/usr/bin/php /home/<konto>/domains/<domain>/bin/flowdav.php <domain> sicherung /home/<konto>/domains/<domain>/sicherungen --mail=<adresse>
+```
+Wer den Schlüssel bisher mit `env FLOWDAV_BACKUP_KEY=…` in der Zeile hatte: Schlüsseldatei anlegen, dann die Zeile
+durch die obige ersetzen.
 
 **Nach einem Update der Dateien** je Mandant einmal: `php bin/flowdav.php <host> aktualisieren`.
 

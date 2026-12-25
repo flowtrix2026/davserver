@@ -9,7 +9,7 @@
 //                                                              --mail verschickt sie, nur verschluesselt
 //   php bin/flowdav.php <host> aktualisieren                   neue Tabellen nach einem Update anlegen
 //   php bin/flowdav.php <host> zeitdienst                      Erinnerungs-Mails und Abos (Cron)
-// Mit der Umgebungsvariable FLOWDAV_BACKUP_KEY werden Sicherungen verschluesselt.
+// Sicherungen werden verschluesselt, wenn config/sicherung-schluessel.txt (oder FLOWDAV_BACKUP_KEY) gesetzt ist.
 //   php bin/flowdav.php <host> uebernehmen [--probelauf]       bestehende Baikal-Benutzer uebernehmen
 // Passwoerter werden von der Standardeingabe gelesen, nie als Argument uebergeben.
 declare(strict_types=1);
@@ -59,8 +59,17 @@ try {
     $tenant = FlowDAV\Tenant::forHost($config, $host) ?? throw new RuntimeException('Unbekannter Host');
     $pdo = $tenant->connect();
     $key = (string) getenv('FLOWDAV_BACKUP_KEY');
+    // Ohne Variable: Schluesseldatei neben der Konfiguration, damit er nicht in der Cron-Zeile steht.
+    $keyFile = $config['config_dir'] . '/sicherung-schluessel.txt';
+    if ($key === '' && is_file($keyFile)) {
+        $key = trim((string) file_get_contents($keyFile));
+        // Eine leere oder unlesbare Datei darf nie zu einer unverschluesselten Sicherung fuehren.
+        if ($key === '') {
+            throw new RuntimeException('config/sicherung-schluessel.txt ist leer oder nicht lesbar');
+        }
+    }
     if ($key !== '' && strlen($key) < 16) {
-        throw new RuntimeException('FLOWDAV_BACKUP_KEY braucht mindestens 16 Zeichen');
+        throw new RuntimeException('Der Sicherungsschluessel braucht mindestens 16 Zeichen');
     }
     switch ($command) {
         case 'aktualisieren':
@@ -149,7 +158,7 @@ try {
                 foreach (preg_grep('/^--mail=/', $args) as $a) {
                     $to = FlowDAV\Mailer::address(substr($a, 7)) ?? throw new RuntimeException('Ungueltige Adresse bei --mail');
                     if ($key === '') {
-                        throw new RuntimeException('Versand nur verschluesselt: FLOWDAV_BACKUP_KEY setzen');
+                        throw new RuntimeException('Versand nur verschluesselt: config/sicherung-schluessel.txt anlegen oder FLOWDAV_BACKUP_KEY setzen');
                     }
                     $mail = $tenant->mail($pdo) ?? throw new RuntimeException('E-Mail-Versand ist nicht eingerichtet');
                     if (filesize($file) > 15 * 1024 * 1024) {

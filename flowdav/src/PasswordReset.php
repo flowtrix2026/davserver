@@ -70,7 +70,7 @@ final class PasswordReset
         if ($q->rowCount() !== 1) {
             return null;
         }
-        (new Admin($this->pdo))->setPassword($name, $name, $password);
+        (new Admin($this->pdo))->setPassword($name, $name, $password, true);
         Audit::log($this->pdo, $name, 'password_reset', $name);
 
         return $name;

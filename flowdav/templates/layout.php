@@ -54,6 +54,6 @@
 <?php else: ?>
 <main id="main" class="center"><?= $content ?></main>
 <?php endif ?>
-<footer class="foot">FlowDAV · von <?php if (is_file(__DIR__ . '/../public/assets/logo.webp')): ?><img class="brandmark" src="/assets/logo.webp" alt="FlowTrix"><?php else: ?>FlowTrix<?php endif ?><?php if ($user): ?> · <a href="<?= url('help') ?>#danke">Aufgebaut auf Baïkal und sabre/dav</a><?php else: ?> · Aufgebaut auf Baïkal und sabre/dav<?php endif ?></footer>
+<footer class="foot">FlowDAV · von <?php if (is_file(dirname((string) $_SERVER['SCRIPT_FILENAME']) . '/assets/logo.webp')): ?><img class="brandmark" src="/assets/logo.webp" alt="FlowTrix"><?php else: ?>FlowTrix<?php endif ?><?php if ($user): ?> · <a href="<?= url('help') ?>#danke">Aufgebaut auf Baïkal und sabre/dav</a><?php else: ?> · Aufgebaut auf Baïkal und sabre/dav<?php endif ?></footer>
 </body>
 </html>

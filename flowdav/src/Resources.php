@@ -23,7 +23,7 @@ final class Resources
     }
 
     /** Vor dem Speichern: wirft Conflict, wenn die Ressource in dieser Zeit schon belegt ist. */
-    public function guard(string $calendarPath, string $uri, VObject\Component\VCalendar $vcal): void
+    public function guard(string $calendarPath, string $uri, VObject\Component\VCalendar $vcal, string $moved = ''): void
     {
         $p = explode('/', trim($calendarPath, '/'));
         if (count($p) < 3 || $p[0] !== 'calendars') {
@@ -46,7 +46,8 @@ final class Resources
         if (!$mine) {
             return;
         }
-        $busy = $available->calendar((int) $resid, $from, $to, $uri);
+        // $moved: der Eintrag, der gerade innerhalb desselben Kalenders umbenannt wird.
+        $busy = $available->calendar((int) $resid, $from, $to, [$uri, $moved]);
         foreach ($mine as [$start, $end]) {
             if (!Availability::isFree($busy, $start, $end)) {
                 throw new Conflict('Schon belegt am ' . $start->format('d.m.Y H:i') . '. Bitte eine andere Zeit wählen.');

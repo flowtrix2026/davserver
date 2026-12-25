@@ -1,6 +1,16 @@
 <h1>Neuerungen</h1>
 <p class="muted">Was sich in FlowDAV geändert hat, das Neueste oben. Stand: Version 0.1.0 (noch in Erprobung).</p>
 <section class="card">
+  <h2>25.12.2026 – Sicherheit</h2>
+  <ul>
+    <li><strong>Passwort ändern:</strong> mit dem Haken werden alle App-Passwörter widerrufen; „Passwort vergessen“ tut das immer.</li>
+    <li><strong>Zweiter Faktor:</strong> Ein- und Ausschalten beendet alle anderen Sitzungen.</li>
+    <li><strong>Räume:</strong> auch Verschieben und Kopieren aus einer App kann sie nicht mehr doppelt belegen.</li>
+    <?php if ($isAdmin): ?><li><strong>Sicherungsschlüssel:</strong> kann in der Datei <code>config/sicherung-schluessel.txt</code> stehen statt in der Cron-Zeile.</li><?php endif ?>
+    <li>Fehlanmeldungen füllen das Protokoll nicht mehr unbegrenzt; gelöschte Namen verschwinden auch aus Freigabe-Einträgen.</li>
+  </ul>
+</section>
+<section class="card">
   <h2>25.12.2026 – Einladen beim Anlegen</h2>
   <ul>
     <?php if ($isAdmin): ?><li><strong>Sicherung per E-Mail:</strong> der nächtliche Sicherungsauftrag kann die verschlüsselte Datei an eine Adresse schicken (siehe INSTALLATION.md, <code>--mail</code>).</li><?php endif ?>

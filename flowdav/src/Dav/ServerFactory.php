@@ -13,6 +13,7 @@ use Sabre\CalDAV;
 use Sabre\CardDAV;
 use Sabre\DAV;
 use Sabre\DAVACL;
+use Sabre\VObject;
 
 final class ServerFactory
 {
@@ -59,6 +60,23 @@ final class ServerFactory
         // Raeume und Fahrzeuge nie doppelt belegen, egal ob Web oder App.
         $server->on('calendarObjectChange', static function ($request, $response, $vcal, $calendarPath) use ($pdo, $tenant): void {
             (new Resources($pdo, $tenant->zone()))->guard((string) $calendarPath, basename($request->getPath()), $vcal);
+        }, 90);
+        // Verschieben und Kopieren loest kein calendarObjectChange aus. Erst nach der Rechtepruefung (Vorrang 20).
+        $server->on('beforeBind', static function (string $path) use ($server, $pdo, $tenant): void {
+            $request = $server->httpRequest;
+            $method = $request->getMethod();
+            if ($method !== 'MOVE' && $method !== 'COPY') {
+                return;
+            }
+            $source = $request->getPath();
+            $node = $server->tree->getNodeForPath($source);
+            if (!$node instanceof CalDAV\ICalendarObject) {
+                return;
+            }
+            $data = $node->get();
+            $vcal = VObject\Reader::read(is_resource($data) ? stream_get_contents($data) : $data);
+            $moved = $method === 'MOVE' && dirname($source) === dirname($path) ? basename($source) : '';
+            (new Resources($pdo, $tenant->zone()))->guard(dirname($path), basename($path), $vcal, $moved);
         }, 90);
         if ($trash) {
             // Nach der Rechtepruefung (Vorrang 20), vor dem Loeschen.

@@ -46,9 +46,11 @@ trait SecurityPages
             if ($this->field('action') === 'disable') {
                 $twofactor->disable($name);
                 Audit::log($this->pdo, $name, '2fa_disabled', $name);
+                Session::login($this->pdo, $this->tenant->host, $name);
                 $_SESSION['flash'] = '2FA ausgeschaltet.';
             } elseif ($twofactor->enable($name, (string) ($_SESSION['totp_secret'] ?? ''), $this->field('code'))) {
-                unset($_SESSION['totp_secret']);
+                // Beendet alle anderen Sitzungen; diese wird erneuert.
+                Session::login($this->pdo, $this->tenant->host, $name);
                 $_SESSION['flash'] = '2FA ist aktiv. Deine Apps brauchen jetzt ein App-Passwort.';
             } else {
                 $_SESSION['error'] = 'Der Code passt nicht. Uhrzeit auf dem Telefon prüfen.';

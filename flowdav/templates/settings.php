@@ -45,6 +45,7 @@
     <label>Bisheriges Passwort<input type="password" name="current" required autocomplete="current-password"></label>
     <label>Neues Passwort (12 bis 72 Zeichen)<input type="password" name="new" required minlength="12" maxlength="72" autocomplete="new-password"></label>
     <label>Neues Passwort wiederholen<input type="password" name="repeat" required minlength="12" maxlength="72" autocomplete="new-password"></label>
+    <label class="check"><input type="checkbox" name="revoke" value="1" checked> Auch alle App-Passwörter widerrufen (Geräte müssen neu verbunden werden)</label>
     <div><button class="primary">Ändern</button></div>
   </form>
 </section>

@@ -30,13 +30,13 @@ final class Availability
     }
 
     /** @return list<array{0: DateTimeImmutable, 1: DateTimeImmutable}> */
-    public function calendar(int $calendarId, DateTimeImmutable $from, DateTimeImmutable $to, string $without = ''): array
+    public function calendar(int $calendarId, DateTimeImmutable $from, DateTimeImmutable $to, string|array $without = ''): array
     {
         $q = $this->pdo->prepare("SELECT uri, calendardata FROM calendarobjects WHERE calendarid = ? AND componenttype = 'VEVENT' AND lastoccurence > ? AND firstoccurence < ?");
         $q->execute([$calendarId, $from->getTimestamp() - 86400, $to->getTimestamp() + 86400]);
         $out = [];
         foreach ($q->fetchAll() as $row) {
-            if ($row['uri'] === $without) {
+            if (in_array($row['uri'], (array) $without, true)) {
                 continue;
             }
             $data = is_resource($row['calendardata']) ? stream_get_contents($row['calendardata']) : $row['calendardata'];

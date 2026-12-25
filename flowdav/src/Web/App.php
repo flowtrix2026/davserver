@@ -787,7 +787,7 @@ final class App
             if ($new !== $this->field('repeat', false)) {
                 throw new \InvalidArgumentException('Die Wiederholung stimmt nicht überein');
             }
-            (new Admin($this->pdo))->setPassword($name, $name, $new);
+            (new Admin($this->pdo))->setPassword($name, $name, $new, $this->field('revoke') === '1');
             // Andere Sitzungen verfallen durch den neuen Passwortstand; diese wird erneuert.
             Session::login($this->pdo, $this->tenant->host, $name);
             $_SESSION['flash'] = 'Passwort geändert. Bitte auch in deinen Kalender- und Kontakte-Apps neu eintragen.';
