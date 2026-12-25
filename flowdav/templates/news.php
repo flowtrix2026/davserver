@@ -1,5 +1,5 @@
 <h1>Neuerungen</h1>
-<p class="muted">Was sich in FlowDAV geändert hat, das Neueste oben. Stand: Version 0.1.0 (noch in Erprobung).</p>
+<p class="muted">Was sich in FlowDAV geändert hat, das Neueste oben. Stand: Version 0.6.1 (noch in Erprobung).</p>
 <section class="card">
   <h2>25.12.2026 – Sicherheit</h2>
   <ul>

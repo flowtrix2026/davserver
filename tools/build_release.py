@@ -2,7 +2,7 @@
 """Baut das Installationspaket dist/flowdav-<version>.zip aus einer Positivliste."""
 import hashlib, pathlib, sys, zipfile
 
-VERSION = "0.1.0"
+VERSION = "0.6.1"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BAIKAL = ROOT / "Baikal-0.13.1/baikal"
 DENY = "# Falls der DocumentRoot falsch gesetzt ist: nichts ausliefern.\nRequire all denied\n"

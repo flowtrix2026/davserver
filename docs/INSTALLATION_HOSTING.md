@@ -1,6 +1,6 @@
 # Installation auf Webhosting (z. B. Hostinger)
 
-**Stand 0.1.0:** Einrichtung und erste Anmeldung am 25.12.2026 bei Hostinger erfolgreich (Subdomain, MySQL).
+**Stand 0.6.1:** Einrichtung und erste Anmeldung am 25.12.2026 bei Hostinger erfolgreich (Subdomain, MySQL).
 Kalender-Apps, Cron, E-Mail-Versand und Sicherung sind dort noch nicht erprobt. Zuerst mit Testdaten installieren.
 
 ### Erprobter Weg bei Hostinger
@@ -15,7 +15,7 @@ Der Hinweis `DO_NOT_UPLOAD_HERE` ist dafür ohne Bedeutung. Datenbank-Server in 
 - Zugriff auf die Kommandozeile (SSH) für die Einrichtung.
 
 ## 2. Dateien hochladen
-ZIP prüfen (`shasum -a 256 -c flowdav-0.1.0.zip.sha256`), **außerhalb** von `public_html` entpacken,
+ZIP prüfen (`shasum -a 256 -c flowdav-0.6.1.zip.sha256`), **außerhalb** von `public_html` entpacken,
 DocumentRoot der Subdomain auf `…/flowdav/public` setzen. Geht das im Tarif nicht, nicht weiter installieren.
 
 ## 3. Datenbank und Konfiguration

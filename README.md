@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-0.1.0-0c6e96" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/Version-0.6.1-0c6e96" alt="Version 0.6.1">
   <img src="https://img.shields.io/badge/Lizenz-GPL--3.0-0c6e96" alt="Lizenz GPL-3.0">
   <img src="https://img.shields.io/badge/PHP-8.5-0c6e96" alt="PHP 8.5">
   <img src="https://img.shields.io/badge/CalDAV%20%7C%20CardDAV-0c6e96" alt="CalDAV und CardDAV">
