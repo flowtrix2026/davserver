@@ -82,6 +82,28 @@ E-Mail-Funktionen brauchen einen SMTP-Zugang; Erinnerungen und das Auffrischen d
 
 Mit welchen Programmen der Abgleich erprobt ist, ist noch nicht vollständig dokumentiert; bisher unter anderem eM Client.
 
+## 🧱 Was FlowDAV dazubringt
+
+Das Herzstück, den Abgleich über CalDAV und CardDAV, liefern **[sabre/dav](https://sabre.io/dav/)** (der Baukasten) und **[Baïkal](https://sabre.io/baikal/)** (der fertige Server darauf). Beide sind seit Jahren im Einsatz. FlowDAV baut darauf eine Oberfläche für den Arbeitsalltag.
+
+| Funktion | sabre/dav | Baïkal 0.13.1 | FlowDAV |
+|---|---|---|---|
+| Wofür gedacht | Bibliothek für Entwickler | schlanker Kalender- und Kontaktserver | Groupware für Firmen |
+| Abgleich per CalDAV und CardDAV | ✅ | ✅ | ✅ |
+| Einladungen per E-Mail | ✅ | ✅ | ✅ mit Zu- und Absage im Browser |
+| Kalender teilen | ✅ Grundlage | über geeignete Programme | ✅ auch im Browser, mit Gruppenrechten |
+| Verwaltung im Browser | – | ✅ Benutzer, Kalender, Adressbücher | ✅ mit Rollen |
+| Termine, Kontakte, Aufgaben im Browser nutzen | – | – | ✅ |
+| Buchungslinks, „Wer hat Zeit?“, Räume | – | – | ✅ |
+| Papierkorb und Suche | – | – | ✅ |
+| Zwei-Faktor und App-Passwörter | – | – | ✅ |
+| Eingebaute verschlüsselte Sicherung | – | – | ✅ |
+| Mehrere Firmen getrennt | – | – | ✅ |
+| Datenbank | MySQL, SQLite, PostgreSQL | MySQL, SQLite, PostgreSQL | MariaDB/MySQL, SQLite |
+| Reife | langjährig | langjährig | frühe Version |
+
+Wer nur abgleichen will, ist mit Baïkal allein gut bedient. FlowDAV ist ein eigenes Projekt und wird von den Machern von Baïkal und sabre/dav weder betreut noch empfohlen.
+
 ## 🚀 Installation
 
 **Voraussetzungen:** PHP 8.2 oder neuer (entwickelt mit 8.5), MariaDB/MySQL oder SQLite, ein Webserver mit HTTPS.
