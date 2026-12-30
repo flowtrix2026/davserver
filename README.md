@@ -122,6 +122,10 @@ Baïkal selbst liegt nicht in diesem Repository.
 [Mandanten und Rechte](docs/MANDANTEN_UND_RECHTE.md) ·
 [Datenbank umziehen](docs/DATENBANK_MIGRATION.md)
 
+## 💬 Fragen und Anregungen
+
+Schreiben Sie an [support@flowtrix.de](mailto:support@flowtrix.de?subject=FlowDAV) mit dem Betreff **FlowDAV**. Bitte keine Passwörter oder Kundendaten mitschicken.
+
 ## 🙏 Dank und Lizenz
 
 FlowDAV gäbe es ohne die Menschen hinter **Baïkal** und **sabre/dav** nicht.
