@@ -56,20 +56,6 @@ def files():
     yield ROOT / "docs/INSTALLATION_HOSTING.md", "INSTALLATION.md"
 
 
-LIESMICH = """FlowDAV installieren
-
-1. Diese ZIP-Datei in den Ordner Ihrer (Sub-)Domain laden, EINE EBENE UEBER public_html, und dort entpacken.
-2. Ihre Adresse im Browser oeffnen (nur mit https).
-3. Den Schluessel aus der Datei config/setup-schluessel.txt eintragen und das Formular ausfuellen.
-   Als Datenbank geht MySQL/MariaDB oder, ganz ohne Datenbank beim Hoster, SQLite.
-
-Voraussetzungen: PHP 8.2 oder neuer (pdo_mysql oder pdo_sqlite, mbstring, zlib), HTTPS.
-Mehr dazu in INSTALLATION.md.
-
-Fragen und Anregungen: support@flowtrix.de, Betreff "FlowDAV".
-"""
-
-
 def webhosting(source):
     """Zweites Paket zum direkten Entpacken: der Webordner heisst dort public_html."""
     target = source.with_name(source.stem + "-webhosting.zip")
@@ -79,7 +65,7 @@ def webhosting(source):
             if item.filename.startswith("public/"):
                 item.filename = "public_html/" + item.filename[len("public/"):]
             new.writestr(item, data)
-        new.writestr("LIESMICH.txt", LIESMICH)
+        new.write(ROOT / "docs/INSTALLATION_EINFACH.md", "LIESMICH.txt")
     target.with_name(target.name + ".sha256").write_text(f"{hashlib.sha256(target.read_bytes()).hexdigest()}  {target.name}\n")
 
 

@@ -108,15 +108,19 @@ Wer nur abgleichen will, ist mit Baïkal allein gut bedient. FlowDAV ist ein eig
 
 **Voraussetzungen:** PHP 8.2 oder neuer (entwickelt mit 8.5), MariaDB/MySQL oder SQLite, ein Webserver mit HTTPS.
 
-Baïkal selbst liegt nicht in diesem Repository.
+**➡️ [ZIP herunterladen](https://github.com/flowtrix2026/davserver/releases/latest)** (Datei `flowdav-0.6.1-webhosting.zip`). Alles Nötige ist drin.
 
-1. [Baïkal 0.13.1](https://github.com/sabre-io/Baikal/releases/tag/0.13.1) herunterladen und so entpacken, dass der Ordner
-   `Baikal-0.13.1/baikal/` neben `flowdav/` liegt.
-2. Installationspaket bauen:
-   ```bash
-   python3 tools/build_release.py
-   ```
-3. Das Paket liegt unter `dist/`. Weiter mit der [Anleitung für Webhosting](docs/INSTALLATION_HOSTING.md).
+1. ZIP in den Ordner Ihrer Domain laden, eine Ebene über `public_html`, und entpacken.
+2. Adresse im Browser öffnen.
+3. Schlüssel aus `config/setup-schluessel.txt` eintragen und das Formular ausfüllen.
+
+📖 **[Ausführliche Installationsanleitung](docs/INSTALLATION_EINFACH.md)**
+
+<details><summary>Für Entwickler: Paket selbst bauen</summary>
+
+[Baïkal 0.13.1](https://github.com/sabre-io/Baikal/releases/tag/0.13.1) so entpacken, dass `Baikal-0.13.1/baikal/` neben `flowdav/` liegt, dann `python3 tools/build_release.py` ausführen.
+
+</details>
 
 **Mehr dazu:** [Sichern und Wiederherstellen](docs/BACKUP_RESTORE.md) ·
 [Mandanten und Rechte](docs/MANDANTEN_UND_RECHTE.md) ·
@@ -128,7 +132,7 @@ Schreiben Sie an [support@flowtrix.de](mailto:support@flowtrix.de?subject=FlowDA
 
 ## 🙏 Dank und Lizenz
 
-FlowDAV gäbe es ohne die Menschen hinter **Baïkal** und **sabre/dav** nicht.
+**Vielen, vielen Dank** an die Menschen hinter **Baïkal** und **sabre/dav**: Ihr habt vorgearbeitet, und daraus durften wir FlowDAV machen. Ohne euch gäbe es das nicht.
 Siehe [Herkunft und Lizenzen](docs/HERKUNFT_UND_LIZENZEN.md).
 
 Copyright (C) 2026 FlowTrix · Lizenz: [GPL-3.0](LICENSE) · ohne jede Gewährleistung
