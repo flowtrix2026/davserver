@@ -5,16 +5,23 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Version-0.6.1-0c6e96" alt="Version 0.6.1">
   <img src="https://img.shields.io/badge/Lizenz-GPL--3.0-0c6e96" alt="Lizenz GPL-3.0">
-  <img src="https://img.shields.io/badge/PHP-8.5-0c6e96" alt="PHP 8.5">
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-0c6e96" alt="PHP 8.2 oder neuer">
   <img src="https://img.shields.io/badge/CalDAV%20%7C%20CardDAV-0c6e96" alt="CalDAV und CardDAV">
 </p>
 
+<h3 align="center">Eigene Daten, eigener Server: Kalender und Kontakte ohne US-Cloud</h3>
+
 <p align="center">
-  <b>Schlanke Groupware zum Selbstbetreiben:</b> Kalender, Kontakte und Aufgaben mit eigener Weboberfläche.<br>
+  <b>FlowDAV ist eine schlanke Groupware zum Selbsthosten aus Deutschland:</b> Kalender, Kontakte und Aufgaben mit deutscher Weboberfläche.<br>
   Aufgebaut auf <a href="https://github.com/sabre-io/Baikal">Baïkal</a> und <a href="https://sabre.io/dav/">sabre/dav</a>.
 </p>
 
 <p align="center">
+  🇬🇧 <i>Self-hosted calendar, contacts and tasks server (CalDAV/CardDAV) with a German web interface. Your data stays on your own server.</i>
+</p>
+
+<p align="center">
+  <a href="#-ihre-daten-gehören-ihnen">Eigene Daten</a> ·
   <a href="#-einblicke">Einblicke</a> ·
   <a href="#-was-flowdav-kann">Funktionen</a> ·
   <a href="#-installation">Installation</a> ·
@@ -23,6 +30,18 @@
 
 > **Frühe Version.** Es gab keine unabhängige Sicherheitsprüfung durch Dritte und keinen Angriffstest.
 > Benutzung auf eigene Verantwortung.
+
+## 🇪🇺 Ihre Daten gehören Ihnen
+
+Viele Firmen, Vereine und Familien wollen Termine und Adressen nicht mehr bei großen amerikanischen Diensten ablegen. Mit FlowDAV entscheiden Sie selbst, wo sie liegen:
+
+- **Im eigenen Betrieb:** auf einem Server oder kleinen Rechner bei Ihnen, mit PHP und HTTPS.
+- **Beim Hoster Ihrer Wahl:** zum Beispiel Webhosting in Deutschland oder einem anderen EU-Land.
+- **Ohne Cloud-Konto:** Sie brauchen weder ein Abo noch ein Konto bei uns oder einem Dritten.
+- **Ohne Mithören:** Keine Telemetrie und keine Werbung; die Weboberfläche lädt keine Inhalte von fremden Servern. Nach außen verbindet sich FlowDAV für den Mailserver und die Kalender-Abos, die Sie selbst eintragen.
+- **Ohne Sackgasse:** offene Standards (CalDAV, CardDAV, ICS, VCF) und freier Quelltext. Ihre Daten können Sie jederzeit mitnehmen.
+
+Wo die Daten am Ende liegen, hängt von Ihrem Server, Ihrem Hoster und Ihrem Mailanbieter ab. Als Betreiber sind Sie selbst für Sicherung, Updates und Datenschutz verantwortlich.
 
 ## 📸 Einblicke
 
