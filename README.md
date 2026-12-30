@@ -73,7 +73,7 @@ Mit welchen Programmen der Abgleich erprobt ist, ist noch nicht vollständig dok
 
 ## 🚀 Installation
 
-**Voraussetzungen:** PHP (entwickelt mit 8.5), MariaDB/MySQL oder SQLite, ein Webserver mit HTTPS.
+**Voraussetzungen:** PHP 8.2 oder neuer (entwickelt mit 8.5), MariaDB/MySQL oder SQLite, ein Webserver mit HTTPS.
 
 Baïkal selbst liegt nicht in diesem Repository.
 
