@@ -33,7 +33,7 @@
 >
 > **Sicherheitsupdates:** Werden Sicherheitslücken bekannt, auch in Baïkal oder sabre/dav, versuchen wir sie zeitnah in einer neuen Version zu schließen.
 > Eine Garantie oder Frist gibt es nicht. Updates installieren sich nicht von selbst; neue Versionen stehen unter
-> [Releases](https://github.com/flowtrix2026/davserver/releases).
+> [Releases](https://github.com/flowtrix2026/flowdav/releases).
 
 ## 🇪🇺 Ihre Daten gehören Ihnen
 
@@ -131,7 +131,7 @@ Wer nur abgleichen will, ist mit Baïkal allein gut bedient. FlowDAV ist ein eig
 
 **Voraussetzungen:** PHP 8.2 oder neuer (entwickelt mit 8.5), MariaDB/MySQL oder SQLite, ein Webserver mit HTTPS.
 
-**➡️ [ZIP herunterladen](https://github.com/flowtrix2026/davserver/releases/latest)** (Datei `flowdav-0.6.1-webhosting.zip`). Alles Nötige ist drin.
+**➡️ [ZIP herunterladen](https://github.com/flowtrix2026/flowdav/releases/latest)** (Datei `flowdav-0.6.1-webhosting.zip`). Alles Nötige ist drin.
 
 1. ZIP in den Ordner Ihrer Domain laden, eine Ebene über `public_html`, und entpacken.
 2. Adresse im Browser öffnen.
