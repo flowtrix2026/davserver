@@ -29,7 +29,11 @@
 </p>
 
 > **Frühe Version.** Es gab keine unabhängige Sicherheitsprüfung durch Dritte und keinen Angriffstest.
-> Benutzung auf eigene Verantwortung.
+> Benutzung auf eigene Verantwortung: Für Schäden oder Datenverlust übernehmen wir keine Verantwortung, soweit das Gesetz das zulässt.
+>
+> **Sicherheitsupdates:** Werden Sicherheitslücken bekannt, auch in Baïkal oder sabre/dav, versuchen wir sie zeitnah in einer neuen Version zu schließen.
+> Eine Garantie oder Frist gibt es nicht. Updates installieren sich nicht von selbst; neue Versionen stehen unter
+> [Releases](https://github.com/flowtrix2026/davserver/releases).
 
 ## 🇪🇺 Ihre Daten gehören Ihnen
 
