@@ -56,18 +56,29 @@ Alle Bilder zeigen eine Vorführ-Installation mit erfundenen Daten.
 
 ## ✨ Was FlowDAV kann
 
-| | |
+| Bereich | Funktionen |
 |---|---|
-| 📅 **Kalender** | Monat, Woche, Tag, Liste; Termine mit der Maus verschieben; Feiertage und Abos; Import und Export (ICS) |
-| 👥 **Kontakte** | Adressbücher, Suche, Vorschläge beim Einladen, Geburtstagskalender |
+| 🏠 **Übersicht** | Termine der nächsten 14 Tage, offene Aufgaben, gemeinsame Ordner, Stand der letzten Sicherung |
+| 📅 **Kalender** | Monat, Woche, Tag, Liste; Farben und Ein-/Ausblenden; Termine mit der Maus verschieben; Rechtsklick für neuen Termin; Filter; Import und Export (ICS) |
+| 🔁 **Termine** | Serientermine, einzelne Tage einer Serie ändern, Erinnerungen (Kalender-App oder E-Mail) |
+| 🗂️ **Eigene Kalender** | selbst anlegen und mit Kollegen teilen (lesen oder schreiben) |
+| 🎉 **Feiertage und Abos** | Feiertage je Bundesland, bis zu 5 abonnierte Kalender (nur lesen, nur in der Weboberfläche) |
+| 👥 **Kontakte** | eigene und gemeinsame Adressbücher, Suche, Import aus VCF und CSV, Geburtstage im Kalender |
 | ✅ **Aufgaben** | Fälligkeit und Priorität |
+| 🔍 **Suche** | Termine, Aufgaben und Kontakte auf einmal |
+| 🗑️ **Papierkorb** | 30 Tage lang wiederherstellen |
+| ✉️ **Einladungen** | per E-Mail mit Zu- und Absage ohne Konto, Vorschläge aus dem Adressbuch, auf Wunsch eigene Absenderadresse |
+| 🔗 **Buchungslinks** | bis zu 5 Links je Person, 15 bis 90 Minuten, Themenauswahl, eigener Betreff, Bestätigung per E-Mail, Impressum und Datenschutz |
+| 🕐 **Planung** | „Wer hat Zeit?“ mit gemeinsamen freien Zeiten; Räume, Fahrzeuge und Geräte ohne Doppelbelegung |
+| 📁 **Gemeinsame Ordner** | Rechte Lesen, Schreiben, Verwalten; öffentlicher Nur-Lese-Link für Kalender |
+| 🏢 **Verwaltung** | mehrere Firmen je Installation (getrennt je Domain), Benutzer und Rollen, eigenes Logo und Farbe, E-Mail-Versand |
+| 🔐 **Anmeldung** | Zwei-Faktor-Anmeldung, App-Passwörter, Sperre nach Fehlversuchen, Passwort zurücksetzen per E-Mail |
+| 📋 **Protokoll** | Vorgänge für Administratoren nachvollziehbar |
+| 💾 **Sicherung** | verschlüsselt per Cronjob, auf Wunsch per E-Mail; eigene Daten als ZIP herunterladen |
 | 🔄 **Abgleich** | CalDAV und CardDAV für E-Mail-Programme und Smartphones |
-| ✉️ **Einladungen** | Versand per E-Mail |
-| 🔗 **Buchungslinks** | eigene Überschrift und Betreff, Themen zur Auswahl für Besucher, Link je Eintrag zum Kopieren, Impressum und Datenschutz auf der Buchungsseite |
-| 🕐 **Planung** | „Wer hat Zeit?“ und Räume |
-| 🏢 **Mandanten** | getrennt je Domain, Benutzer, Rollen, gemeinsame Ordner |
-| 🔐 **Anmeldung** | Zwei-Faktor-Anmeldung, App-Passwörter, Sperre nach Fehlversuchen |
-| 💾 **Sicherung** | verschlüsselt per Cronjob, auf Wunsch per E-Mail; Papierkorb |
+| 📱 **Oberfläche** | hell und dunkel, für Handy angepasst, auf den Startbildschirm legbar, eingebaute Anleitung, keine Inhalte von fremden Servern |
+
+E-Mail-Funktionen brauchen einen SMTP-Zugang; Erinnerungen und das Auffrischen der Abos zusätzlich einen Cronjob.
 
 Mit welchen Programmen der Abgleich erprobt ist, ist noch nicht vollständig dokumentiert; bisher unter anderem eM Client.
 
