@@ -127,6 +127,8 @@ Das Herzstück, den Abgleich über CalDAV und CardDAV, liefern **[sabre/dav](htt
 
 Wer nur abgleichen will, ist mit Baïkal allein gut bedient. FlowDAV ist ein eigenes Projekt und wird von den Machern von Baïkal und sabre/dav weder betreut noch empfohlen.
 
+**Danke** an die Menschen hinter Baïkal und sabre/dav: Ohne ihre Arbeit gäbe es FlowDAV nicht. Wir freuen uns, wenn wir das gemeinsam unterstützen und weiterbringen können.
+
 ## 🚀 Installation
 
 **Voraussetzungen:** PHP 8.2 oder neuer (entwickelt mit 8.5), MariaDB/MySQL oder SQLite, ein Webserver mit HTTPS.
