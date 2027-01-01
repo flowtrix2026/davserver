@@ -1,4 +1,5 @@
 <?php
+// FlowDAV Beispielkonfiguration.
 // Nach config/flowdav.php kopieren (nicht in Git, nie im Webroot). Nur Platzhalter.
 return [
     'vendor_autoload' => __DIR__ . '/../Baikal-0.13.1/baikal/vendor/autoload.php',
